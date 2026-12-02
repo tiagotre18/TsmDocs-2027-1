@@ -7,9 +7,9 @@
 
 ### Integrantes
 - De La Parra Treviño Aldo Santiago
-- Pamela 
-- German
-- Erick
+- López González Pamela Citlali Atletl
+- Montiel García Germán
+- Deloya Marín Erick
 
 ---
 
