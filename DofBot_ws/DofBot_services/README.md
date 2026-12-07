@@ -583,17 +583,25 @@ Sin estos elementos, únicamente es posible realizar un análisis estático del 
 
 El análisis de las pruebas permitió comprender cómo la biblioteca `Arm_Lib.py` funciona como el enlace principal entre el software y el hardware del manipulador robótico. Asimismo, se identificó la manera en que funciones de alto nivel pueden utilizarse para ejecutar acciones específicas sin necesidad de interactuar directamente con los registros de comunicación I²C.
 
+Adicionalmente, contrastar la lectura continua de servomotores (`test_read_servo.py`) con la ejecución secuencial de movimientos (`test_clamp_block.py`) evidencia la importancia de verificar tanto la retroalimentación de los actuadores como los tiempos de espera entre comandos para evitar colisiones o saturación en el bus de comunicación.
+
 ### López González Pamela Citlali Atletl
 
 La revisión de los programas de prueba permitió observar la importancia de las etapas de validación durante el desarrollo de sistemas robóticos. Cada prueba se encuentra enfocada en un componente particular del sistema, facilitando la detección de posibles errores antes de integrar funcionalidades más complejas.
+
+Asimismo, documentar el comportamiento esperado del buzzer (`test_buzzer.py`) y de la pinza (`test_clamp_block.py`) muestra cómo las pruebas unitarias o de subsistema ayudan a aislar fallas físicas o de conexión antes de desplegar rutinas automatizadas de clasificación.
 
 ### Montiel García Germán
 
 El estudio de la secuencia implementada en la prueba de manipulación de bloques permitió comprender cómo se coordinan múltiples actuadores para ejecutar una tarea automatizada. Además, se identificó la importancia de definir posiciones de referencia para garantizar movimientos repetibles y seguros.
 
+También se observó cómo la combinación de posiciones intermedias (`p_top`), funciones de elevación (`arm_move_up`) y ajustes de tiempo en `arm_move` contribuye a mantener trayectorias más ordenadas y estables durante el traslado de bloques hacia cada destino.
+
 ### Deloya Marín Erick
 
 La documentación realizada evidenció la utilidad de las pruebas funcionales como herramienta de verificación del comportamiento del robot. Estas pruebas permiten confirmar que la comunicación, el control de actuadores y los periféricos operan de acuerdo con lo esperado antes de utilizar el sistema en aplicaciones de mayor complejidad.
+
+Por último, contar con scripts de validación claros y bien documentados facilita la reproducibilidad del trabajo en el repositorio y sienta una base ordenada para futuros módulos de control o integración con ROS 2 en el sistema DOFBOT.
 
 ---
 
