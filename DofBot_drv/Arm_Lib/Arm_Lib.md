@@ -924,3 +924,52 @@ La biblioteca resuelve las diferencias mecánicas entre articulaciones mediante 
 * **Manejo de excepciones y reintentos:** Los métodos encapsulan las transacciones `smbus` dentro de bloques `try-except` para evitar caídas críticas del sistema ante errores transitorios en el bus I²C, complementándose con un bucle de hasta 5 reintentos en `Arm_ping_servo` y validación de rangos angulares en `Arm_serial_servo_write6`.
 
 ---
+## Conclusiones
+
+### De La Parra Treviño Aldo Santiago
+
+El análisis de la biblioteca `Arm_Lib.py` permitió comprender cómo este archivo funciona como el puente principal entre los programas en Python de la NVIDIA Jetson y los componentes físicos del brazo robótico. Gracias a la clase `Arm_Device`, es posible enviar órdenes de movimiento y leer información de los motores mediante funciones sencillas, sin tener que programar manualmente la comunicación por el bus I²C.
+
+### López González Pamela Citlali Atletl
+
+La revisión de las funciones de movimiento demostró cómo el código traduce los ángulos en grados que entiende el usuario a las señales numéricas que necesitan los servomotores para moverse. Asimismo, se identificó la importancia de ajustar automáticamente los rangos de giro y corregir el sentido de los motores que están montados de forma invertida para lograr movimientos precisos y coordinados.
+### Montiel García Germán
+
+El estudio de las funciones complementarias del código evidenció que controlar un brazo robótico requiere más que solo mover sus articulaciones. Herramientas como la calibración del punto neutro, la liberación de fuerza en los motores para mover el brazo con la mano, la verificación de conexión y la grabación de secuencias son clave para el mantenimiento y la enseñanza práctica del robot.
+
+### Deloya Marín Erick
+
+La documentación realizada permitió entender la estructura completa del controlador y cómo sus distintas funciones trabajan en conjunto de manera ordenada y segura ante fallos de comunicación. Contar con esta guía clara facilita el uso correcto de `Arm_Lib.py` como base para desarrollar proyectos más avanzados de control y automatización con el robot DOFBOT.
+
+### Conclusión General
+
+El análisis de la biblioteca `Arm_Lib.py` confirma que este módulo funciona como el enlace principal entre los programas en Python de la NVIDIA Jetson y la tarjeta controladora del brazo robótico DOFBOT. Al agrupar la comunicación I²C dentro de la clase `Arm_Device`, la librería evita que el programador tenga que manejar directamente registros de memoria o conversiones de datos, permitiéndole controlar el robot mediante funciones sencillas.
+
+Asimismo, el código resuelve las diferencias físicas de las articulaciones al convertir automáticamente los ángulos en grados hacia las señales numéricas que requieren los motores (`0°–180°` para los servos estándar y `0°–270°` para la muñeca), además de invertir el sentido de giro en los motores que están montados en dirección opuesta. De igual forma, sus herramientas para revisar la conexión, calibrar el punto neutro, liberar la fuerza de los motores y grabar secuencias de movimiento ofrecen un entorno práctico tanto para programar tareas automáticas como para operar y dar mantenimiento al robot.
+
+Finalmente, la organización clara de sus funciones y la protección contra errores de comunicación (`try-except`) aseguran que `Arm_Lib.py` sea una base confiable y fácil de usar para desarrollar futuros proyectos de automatización, movimiento y control con el manipulador DOFBOT.
+
+
+## Autor
+
+| Iniciales | Integrante |
+|-----------:|-----------|
+| **DSPT** | De La Parra Treviño Aldo Santiago |
+| **LGPCA** | López González Pamela Citlali Atletl |
+| **MGG** | Montiel García Germán |
+| **DME** | Deloya Marín Erick |
+
+---
+
+## Referencias
+
+
+[1] Yahboom Technology, *DOFBOT AI Vision Robotic Arm with ROS Python Programming: Hardware Control Library (`Arm_Lib.py` v0.0.4)*, Shenzhen, China: Yahboom, 2020. [En línea]. Disponible en: http://yahboom.net
+
+[2] NXP Semiconductors, *UM10204: I²C-bus specification and user manual*, Rev. 7.0, Eindhoven, Países Bajos: NXP, Oct. 2021. [En línea]. Disponible en: https://nxp.com
+
+[3] Python Software Foundation, *Python 3 Standard Library: `time` — Time access and conversions*, Beaverton, OR, EE. UU., 2024. [En línea]. Disponible en: https://python.org
+
+[4] Linux Kernel Organization, *Linux I²C and SMBus Subsystem Documentation (`smbus` Python bindings)*, San Francisco, CA, EE. UU., 2024. [En línea]. Disponible en: https://kernel.org
+
+[5] Google, *Gemini (modelo de lenguaje de inteligencia artificial)*, Mountain View, CA, EE. UU., 2026. [En línea]. Disponible en: https://google.com — Utilizado como herramienta de apoyo técnico para el análisis estructural del código fuente `Arm_Lib.py` y la redacción y estructuración de la documentación en formato Markdown.
