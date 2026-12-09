@@ -62,9 +62,9 @@ La biblioteca `Arm_Lib.py` está estructurada alrededor de una única clase prin
 
 #!/usr/bin/env python3
 #coding: utf-8
-import smbus
-import time
-# Versión de la biblioteca: V0.0.4
+import smbus  # Librería de Python para hablar por el protocolo I2C en Linux (NVIDIA Jetson)
+import time   # Librería para hacer pausas de tiempo (milisegundos/segundos)
+# Versión de la biblioteca: V0.0.4   # Versión del controlador
 
 # ==============================================================================
 # CLASE PRINCIPAL: Arm_Device
@@ -479,9 +479,10 @@ class Arm_Device(object):
 ```python
 #!/usr/bin/env python3
 #coding: utf-8
-import smbus
-import time
+import smbus   # Librería de Python para hablar por el protocolo I2C en Linux (NVIDIA Jetson)
+import time    # Librería para hacer pausas de tiempo (milisegundos/segundos)
 
+# Creamos la clase principal. Toda la librería vive aquí adentro.
 class Arm_Device(object):
 ```
 Se importan los módulos `smbus` (encargado de la comunicación serial I²C en Linux/Jetson) y `time` (utilizado para retardos de sincronización en lecturas y escrituras). Posteriormente se define la clase principal `Arm_Device`, que encapsula todos los atributos y métodos de control del manipulador.
